@@ -47,10 +47,11 @@ public class Inventario implements Imprimible
     public Inventario(Arma arma1)
     {
         // TODO Ejercicio 2.1
-        this.arma1 = armaValida(arma1);
-        this.arma2 = new Arma();
-        this.armaEnUso = this.arma1;
-        tienePocionVida = true;
+//        this.arma1 = armaValida(arma1);
+//        this.arma2 = new Arma();
+//        this.armaEnUso = this.arma1;
+//        tienePocionVida = true;
+        this(arma1, null);
     }
 
     /**
@@ -59,10 +60,11 @@ public class Inventario implements Imprimible
     public Inventario()
     {
         // TODO Ejercicio 2.1
-        this.arma1 = new Arma();
-        this.arma2 = new Arma();
-        this.armaEnUso = this.arma1;
-        tienePocionVida = true;
+//        this.arma1 = new Arma();
+//        this.arma2 = new Arma();
+//        this.armaEnUso = this.arma1;
+//        tienePocionVida = true;
+        this(null,null);
     }
 
     /**
@@ -89,10 +91,11 @@ public class Inventario implements Imprimible
     {
         // TODO Ejercicio 2.2 (sustituye el return null)
         if (armaEnUso == arma1) {
-            return arma2;
+            armaEnUso = arma2;
         } else {
-            return arma1;
+            armaEnUso = arma1;
         }
+        return armaEnUso;
     }
 
     /**
@@ -107,7 +110,9 @@ public class Inventario implements Imprimible
     {
         // TODO Ejercicio 2.3 (sustituye el return 0)
         if (tienePocionVida) {
-
+            int vida = Dado.tirarDado(MIN_CURACION, MAX_CURACION);
+            tienePocionVida = false;
+            return vida;
         }
         return 0;
     }
